@@ -10,9 +10,7 @@ target_sources(race_core
             ${PROJECT_SOURCE_DIR}/include/race/core/math.hpp
 )
 
-target_compile_options(race_core
+target_link_libraries(race_core
     PRIVATE
-        -Wall
-        -Wextra
-        -Wpedantic
+        race_warnings
 )

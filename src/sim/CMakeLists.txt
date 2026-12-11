@@ -11,9 +11,7 @@ target_sources(race_sim
             ${PROJECT_SOURCE_DIR}/include/race/sim/car_state.hpp
 )
 
-target_compile_options(race_sim
+target_link_libraries(race_sim
     PRIVATE
-        -Wall
-        -Wextra
-        -Wpedantic
+        race_warnings
 )

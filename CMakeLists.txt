@@ -11,6 +11,18 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Libraries
 #-------------------------------------------
+add_library(race_warnings INTERFACE)
+
+target_compile_options(race_warnings
+    INTERFACE
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Wconversion
+        -Wsign-conversion
+        -Wshadow
+)
+
 add_subdirectory(src/core)
 add_subdirectory(src/sim)
 

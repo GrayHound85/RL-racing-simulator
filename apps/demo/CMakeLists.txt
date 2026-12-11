@@ -5,15 +5,9 @@ target_sources(race_rl
         main.cpp
 )
 
-target_compile_options(race_rl
-    PRIVATE
-        -Wall
-        -Wextra
-        -Wpedantic
-)
-
 target_link_libraries(race_rl
     PRIVATE
+        race_warnings
         race_core
         race_sim
 )
