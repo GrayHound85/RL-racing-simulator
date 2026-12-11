@@ -13,4 +13,5 @@ target_sources(race_core
 target_link_libraries(race_core
     PRIVATE
         race_warnings
+        race_sanitizers
 )

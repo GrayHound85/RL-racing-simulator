@@ -23,6 +23,18 @@ target_compile_options(race_warnings
         -Wshadow
 )
 
+add_library(race_sanitizers INTERFACE)
+
+target_compile_options(race_sanitizers
+    INTERFACE
+        "$<$<CONFIG:Debug>:-fsanitize=address,undefined;-fno-sanitize-recover=undefined;-fno-omit-frame-pointer>"
+)
+
+target_link_options(race_sanitizers
+    INTERFACE
+        "$<$<CONFIG:Debug>:-fsanitize=address,undefined;-fno-sanitize-recover=undefined>"
+)
+
 add_subdirectory(src/core)
 add_subdirectory(src/sim)
 

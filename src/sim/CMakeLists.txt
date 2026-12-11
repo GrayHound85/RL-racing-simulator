@@ -14,4 +14,5 @@ target_sources(race_sim
 target_link_libraries(race_sim
     PRIVATE
         race_warnings
+        race_sanitizers
 )
