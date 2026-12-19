@@ -12,6 +12,7 @@ struct ControlInput {
 
 struct SimConfig {
     double acceleration = 5.0;
+    double max_lateral_acceleration = 10.0;
     double braking_deceleration = 10.0;
     double drag = 0.1;
     double wheelbase = 2.5;

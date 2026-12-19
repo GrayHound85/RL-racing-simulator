@@ -44,15 +44,15 @@ These ten rules settle most arguments before they start. If a design breaks one,
 
 ### Allowed dependencies
 
-| Library | Purpose | When it arrives |
-|---|---|---|
-| C++ standard library | Everything general | Now |
-| Catch2 or doctest | Unit tests | M0 |
-| raylib, or SDL2 | 2D debug viewer | M1 |
-| GLFW + glad | Window and OpenGL loading for the 3D renderer | M7 |
-| Dear ImGui | Debug UI, dashboard, editor panels | M1 or M5 |
-| nlohmann/json (or similar) | Track, config and metadata files | M5 |
-| A small maths header such as glm | Only for 3D rendering matrices, optional | M7 |
+| Library                          | Purpose                                       | When it arrives |
+| -------------------------------- | --------------------------------------------- | --------------- |
+| C++ standard library             | Everything general                            | Now             |
+| Catch2 or doctest                | Unit tests                                    | M0              |
+| raylib, or SDL2                  | 2D debug viewer                               | M1              |
+| GLFW + glad                      | Window and OpenGL loading for the 3D renderer | M7              |
+| Dear ImGui                       | Debug UI, dashboard, editor panels            | M1 or M5        |
+| nlohmann/json (or similar)       | Track, config and metadata files              | M5              |
+| A small maths header such as glm | Only for 3D rendering matrices, optional      | M7              |
 
 Not allowed: ML libraries (PyTorch, Eigen for ML, etc.), physics engines (Box2D, Bullet), game engines. These would remove the learning.
 
@@ -64,16 +64,16 @@ The project is a set of small static libraries with strict one-way dependencies,
 
 ### Modules
 
-| Module (CMake target) | Namespace | Responsibility | Depends on |
-|---|---|---|---|
-| `racing_core` | `racing::core` | Vec2, small matrices, random numbers, maths helpers, logging | nothing |
-| `racing_simulation` | `racing::simulation` | Car physics, tracks, collisions, fixed-timestep stepping | core |
-| `racing_ml` | `racing::ml` | Matrices for networks, layers, activations, loss, backprop, optimisers (Adam) | core |
-| `racing_rl` | `racing::rl` | Environment interface, rollout buffer, GAE, policy distributions, PPO | ml, core |
-| `racing_envs` | `racing::envs` | Adapters that turn things into RL environments: CartPole, point-mass, the car | rl, simulation |
-| `racing_training` | `racing::training` | Training jobs, parallel environments, checkpoints, metrics | rl, envs |
-| `racing_render` | `racing::render` | 2D debug drawing, later the 3D OpenGL renderer | simulation (read-only) |
-| `racing_app` and tools | — | Executables: game, headless trainer, track editor | everything |
+| Module (CMake target)  | Namespace            | Responsibility                                                                | Depends on             |
+| ---------------------- | -------------------- | ----------------------------------------------------------------------------- | ---------------------- |
+| `racing_core`          | `racing::core`       | Vec2, small matrices, random numbers, maths helpers, logging                  | nothing                |
+| `racing_simulation`    | `racing::simulation` | Car physics, tracks, collisions, fixed-timestep stepping                      | core                   |
+| `racing_ml`            | `racing::ml`         | Matrices for networks, layers, activations, loss, backprop, optimisers (Adam) | core                   |
+| `racing_rl`            | `racing::rl`         | Environment interface, rollout buffer, GAE, policy distributions, PPO         | ml, core               |
+| `racing_envs`          | `racing::envs`       | Adapters that turn things into RL environments: CartPole, point-mass, the car | rl, simulation         |
+| `racing_training`      | `racing::training`   | Training jobs, parallel environments, checkpoints, metrics                    | rl, envs               |
+| `racing_render`        | `racing::render`     | 2D debug drawing, later the 3D OpenGL renderer                                | simulation (read-only) |
+| `racing_app` and tools | —                    | Executables: game, headless trainer, track editor                             | everything             |
 
 ### The dependency rules
 
@@ -146,13 +146,13 @@ These are decided now so later code doesn't have to guess. Each one can change, 
 
 These are first choices. Expect to change them during M4.
 
-| Part | First choice | Why |
-|---|---|---|
-| Observation | About 9 raycast distances to the track edge, speed, heading error from the track direction, sideways offset | Doesn't depend on the track, so the AI can drive tracks it has never seen |
-| Action | 2 continuous values: steering in [-1, 1], throttle or brake in [-1, 1] | Fits a Gaussian policy; fewer outputs is easier |
-| Reward | Progress along the centreline each step, a small time penalty, a large penalty for leaving the track | Progress is dense and hard to game |
-| Episode end | Off track (terminated), lap done (terminated), time limit (truncated) | Keep terminated and truncated separate |
-| Normalisation | Scale observations to roughly [-1, 1]; keep running mean and std later | Unscaled inputs are a top reason networks don't learn |
+| Part          | First choice                                                                                                | Why                                                                       |
+| ------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Observation   | About 9 raycast distances to the track edge, speed, heading error from the track direction, sideways offset | Doesn't depend on the track, so the AI can drive tracks it has never seen |
+| Action        | 2 continuous values: steering in [-1, 1], throttle or brake in [-1, 1]                                      | Fits a Gaussian policy; fewer outputs is easier                           |
+| Reward        | Progress along the centreline each step, a small time penalty, a large penalty for leaving the track        | Progress is dense and hard to game                                        |
+| Episode end   | Off track (terminated), lap done (terminated), time limit (truncated)                                       | Keep terminated and truncated separate                                    |
+| Normalisation | Scale observations to roughly [-1, 1]; keep running mean and std later                                      | Unscaled inputs are a top reason networks don't learn                     |
 
 ### Numbers and types
 
@@ -189,8 +189,8 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 - [x] Shared `racing_warnings` INTERFACE target; add `-Wconversion -Wsign-conversion -Wshadow`
 - [x] Debug builds with AddressSanitizer and UndefinedBehaviorSanitizer
 - [x] Test framework plus CTest; first physics tests (rest, no negative speed, top speed 50 m/s, circle radius, determinism)
-- [ ] `Vec2` value type in core, test-driven; `CarState` uses it; remove `distance()`
-- [ ] Sideways-acceleration limit, with a test
+- [x] `Vec2` value type in core, test-driven; `CarState` uses it; remove `distance()`
+- [x] Sideways-acceleration limit, with a test
 - [ ] `.clang-format`, `.gitignore`, a short README
 
 **Done when:** `cmake --build` and `ctest` pass with zero warnings in Debug (with sanitizers) and Release.
@@ -336,111 +336,111 @@ Learn each topic just before the milestone that needs it, not all up front. The 
 
 ### Modern C++
 
-| Topic | What to understand | When |
-|---|---|---|
-| Value semantics and RAII | Why objects clean up after themselves; rule of zero, three and five | M0 |
-| Operator overloading | Which operators to provide for `Vec2`, member or free function, `constexpr` | M0 |
-| `const` correctness and references | `const&` versus by-value; when a copy is cheaper | M0 |
-| Header and source split | What goes in headers, inline functions, include guards or `#pragma once`, forward declarations | M0 |
-| Move semantics | rvalue references, `std::move`, why moving a big matrix is cheap | M2 |
-| Templates basics | Function and class templates; when to template a `Matrix<T>` (maybe not yet) | M2 |
-| Concepts (C++20) | Constraining templates with readable errors | M2 or later |
-| Smart pointers | `unique_ptr` ownership, why `shared_ptr` is rarely needed | M3 |
-| Virtual functions and interfaces | Abstract base classes, virtual destructors, cost of virtual calls | M3 |
-| `std::span`, `std::array`, `std::vector` | Owning versus viewing; contiguous memory | M1 to M2 |
-| Algorithms and ranges | `<algorithm>`, `std::ranges`, writing loops less | M1 onward |
-| Undefined behaviour | Signed overflow, out-of-bounds, uninitialised reads; why sanitizers matter | M0, ongoing |
-| Concurrency | `std::thread`, `std::jthread`, `std::mutex`, `std::atomic`, condition variables, data races | M5 |
-| Data-oriented design | Cache lines, structure-of-arrays, why memory layout beats clever code | M9 |
+| Topic                                    | What to understand                                                                             | When        |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------- |
+| Value semantics and RAII                 | Why objects clean up after themselves; rule of zero, three and five                            | M0          |
+| Operator overloading                     | Which operators to provide for `Vec2`, member or free function, `constexpr`                    | M0          |
+| `const` correctness and references       | `const&` versus by-value; when a copy is cheaper                                               | M0          |
+| Header and source split                  | What goes in headers, inline functions, include guards or `#pragma once`, forward declarations | M0          |
+| Move semantics                           | rvalue references, `std::move`, why moving a big matrix is cheap                               | M2          |
+| Templates basics                         | Function and class templates; when to template a `Matrix<T>` (maybe not yet)                   | M2          |
+| Concepts (C++20)                         | Constraining templates with readable errors                                                    | M2 or later |
+| Smart pointers                           | `unique_ptr` ownership, why `shared_ptr` is rarely needed                                      | M3          |
+| Virtual functions and interfaces         | Abstract base classes, virtual destructors, cost of virtual calls                              | M3          |
+| `std::span`, `std::array`, `std::vector` | Owning versus viewing; contiguous memory                                                       | M1 to M2    |
+| Algorithms and ranges                    | `<algorithm>`, `std::ranges`, writing loops less                                               | M1 onward   |
+| Undefined behaviour                      | Signed overflow, out-of-bounds, uninitialised reads; why sanitizers matter                     | M0, ongoing |
+| Concurrency                              | `std::thread`, `std::jthread`, `std::mutex`, `std::atomic`, condition variables, data races    | M5          |
+| Data-oriented design                     | Cache lines, structure-of-arrays, why memory layout beats clever code                          | M9          |
 
 **Resources:** learncpp.com (best free start), cppreference.com (reference), _A Tour of C++_ (Stroustrup), _Effective Modern C++_ (Meyers), the C++ Core Guidelines, _C++ Concurrency in Action_ (Williams), CppCon "Back to Basics" talks on YouTube.
 
 ### Build, tooling and workflow
 
-| Topic | What to understand | When |
-|---|---|---|
-| Modern CMake | Targets not variables; PUBLIC, PRIVATE and INTERFACE; `target_*` commands | M0 |
-| CMake presets | `CMakePresets.json` for Debug, Release and sanitizer builds | M0 |
-| FetchContent | Pulling in Catch2, raylib and others reproducibly | M0 to M1 |
-| Unit testing | Arrange-act-assert, approximate float comparisons, test one thing per test | M0 |
-| Sanitizers | ASan, UBSan, later TSan (threads) | M0, M5 |
-| Debugger | Breakpoints, stepping, watching variables (gdb, lldb or your IDE) | M0 |
-| Git habits | Small commits, branches per feature, meaningful messages | M0 |
-| clang-format and clang-tidy | Consistent style; automatic bug-pattern checks | M0 to M1 |
-| Profiling | perf, Tracy or your IDE's profiler; reading flame graphs | M9 |
+| Topic                       | What to understand                                                         | When     |
+| --------------------------- | -------------------------------------------------------------------------- | -------- |
+| Modern CMake                | Targets not variables; PUBLIC, PRIVATE and INTERFACE; `target_*` commands  | M0       |
+| CMake presets               | `CMakePresets.json` for Debug, Release and sanitizer builds                | M0       |
+| FetchContent                | Pulling in Catch2, raylib and others reproducibly                          | M0 to M1 |
+| Unit testing                | Arrange-act-assert, approximate float comparisons, test one thing per test | M0       |
+| Sanitizers                  | ASan, UBSan, later TSan (threads)                                          | M0, M5   |
+| Debugger                    | Breakpoints, stepping, watching variables (gdb, lldb or your IDE)          | M0       |
+| Git habits                  | Small commits, branches per feature, meaningful messages                   | M0       |
+| clang-format and clang-tidy | Consistent style; automatic bug-pattern checks                             | M0 to M1 |
+| Profiling                   | perf, Tracy or your IDE's profiler; reading flame graphs                   | M9       |
 
 **Resources:** _Professional CMake_ (Craig Scott), "An Introduction to Modern CMake" (free online), the "Effective Modern CMake" gist, Catch2 tutorial docs.
 
 ### Maths
 
-| Topic | What to understand | When |
-|---|---|---|
-| 2D vectors and trigonometry | Dot product, length, normalising, rotation, angles with `atan2` | M0 |
-| Numerical integration | Euler, semi-implicit Euler, why fixed timesteps matter | M0 |
-| Floating point | Rounding error, epsilon comparisons, NaN and infinity | M0 |
-| Splines | Catmull-Rom curves, arc length, nearest point on a curve | M1 |
-| Ray and segment intersection | For raycast sensors | M1 |
-| Linear algebra | Matrix multiply, transpose, shapes; what a layer does geometrically | M2 |
-| Calculus | Derivatives, partial derivatives, the chain rule; this is all backprop is | M2 |
-| Probability | Expected value, variance, Gaussian distribution, log-probabilities | M3 |
-| 3D maths | 4x4 transforms, view and projection matrices, homogeneous coordinates | M7 |
+| Topic                        | What to understand                                                        | When |
+| ---------------------------- | ------------------------------------------------------------------------- | ---- |
+| 2D vectors and trigonometry  | Dot product, length, normalising, rotation, angles with `atan2`           | M0   |
+| Numerical integration        | Euler, semi-implicit Euler, why fixed timesteps matter                    | M0   |
+| Floating point               | Rounding error, epsilon comparisons, NaN and infinity                     | M0   |
+| Splines                      | Catmull-Rom curves, arc length, nearest point on a curve                  | M1   |
+| Ray and segment intersection | For raycast sensors                                                       | M1   |
+| Linear algebra               | Matrix multiply, transpose, shapes; what a layer does geometrically       | M2   |
+| Calculus                     | Derivatives, partial derivatives, the chain rule; this is all backprop is | M2   |
+| Probability                  | Expected value, variance, Gaussian distribution, log-probabilities        | M3   |
+| 3D maths                     | 4x4 transforms, view and projection matrices, homogeneous coordinates     | M7   |
 
 **Resources:** 3Blue1Brown _Essence of Linear Algebra_ and _Essence of Calculus_ (YouTube), Khan Academy for gaps, _Mathematics for Machine Learning_ (Deisenroth, free PDF).
 
 ### Car physics
 
-| Topic | What to understand | When |
-|---|---|---|
-| Kinematic bicycle model | What you have now and its limits (no slip) | M0 |
-| Fixed timestep loops | Accumulator, interpolation, "spiral of death" | M1 |
-| Dynamic bicycle model | Forces, mass, yaw inertia, slip angle | M6 |
-| Tyre models | Linear tyre, then a simplified Pacejka "magic formula" | M6 |
-| Drag and rolling resistance | Quadratic air drag, constant rolling force | M6 |
-| Collision response | Detecting and resolving car-to-wall contacts, impulses | M6 |
+| Topic                       | What to understand                                     | When |
+| --------------------------- | ------------------------------------------------------ | ---- |
+| Kinematic bicycle model     | What you have now and its limits (no slip)             | M0   |
+| Fixed timestep loops        | Accumulator, interpolation, "spiral of death"          | M1   |
+| Dynamic bicycle model       | Forces, mass, yaw inertia, slip angle                  | M6   |
+| Tyre models                 | Linear tyre, then a simplified Pacejka "magic formula" | M6   |
+| Drag and rolling resistance | Quadratic air drag, constant rolling force             | M6   |
+| Collision response          | Detecting and resolving car-to-wall contacts, impulses | M6   |
 
 **Resources:** Glenn Fiedler "Fix Your Timestep!" (essential), Marco Monster "Car Physics for Games", Brian Beckman "The Physics of Racing" series, _Game Programming Patterns_ (Nystrom, free online, see the Game Loop chapter).
 
 ### Machine learning
 
-| Topic | What to understand | When |
-|---|---|---|
-| Neurons, layers, MLPs | What a forward pass computes | M2 |
-| Activations | tanh, ReLU; why tanh is common in small RL networks | M2 |
-| Loss functions | Mean squared error; log-likelihood | M2 |
-| Backpropagation | The chain rule applied layer by layer; caching forward values | M2 |
-| Gradient checking | Finite differences to test your gradients | M2 |
-| Optimisers | SGD, momentum, Adam | M2 |
-| Weight initialisation | Xavier/Glorot, He, orthogonal (used in PPO) | M2 |
-| Overfitting and generalisation | Why a model works on one track and not another | M4 |
+| Topic                          | What to understand                                            | When |
+| ------------------------------ | ------------------------------------------------------------- | ---- |
+| Neurons, layers, MLPs          | What a forward pass computes                                  | M2   |
+| Activations                    | tanh, ReLU; why tanh is common in small RL networks           | M2   |
+| Loss functions                 | Mean squared error; log-likelihood                            | M2   |
+| Backpropagation                | The chain rule applied layer by layer; caching forward values | M2   |
+| Gradient checking              | Finite differences to test your gradients                     | M2   |
+| Optimisers                     | SGD, momentum, Adam                                           | M2   |
+| Weight initialisation          | Xavier/Glorot, He, orthogonal (used in PPO)                   | M2   |
+| Overfitting and generalisation | Why a model works on one track and not another                | M4   |
 
 **Resources:** Andrej Karpathy _Neural Networks: Zero to Hero_ (especially the micrograd video), 3Blue1Brown _Neural Networks_ series, Michael Nielsen _Neural Networks and Deep Learning_ (free online).
 
 ### Reinforcement learning
 
-| Topic | What to understand | When |
-|---|---|---|
-| The RL loop | State, action, reward, episode, return, discount factor | M3 |
-| Policy gradients | REINFORCE and why it is noisy | M3 |
-| Baselines and value functions | Reducing variance with a critic | M3 |
-| Advantage and GAE | Generalised Advantage Estimation and its lambda | M3 |
-| PPO | Clipped objective, epochs, minibatches, entropy bonus, KL monitoring | M3 |
-| Continuous actions | Gaussian policy, learned log standard deviation, squashing or clipping | M3 to M4 |
-| Reward design | Shaping, sparse versus dense reward, reward hacking | M4 |
-| Observation normalisation | Running mean and std | M4 |
-| Hyperparameters | Learning rate, batch size, gamma, lambda, clip range; how to tune one at a time | M4 |
+| Topic                         | What to understand                                                              | When     |
+| ----------------------------- | ------------------------------------------------------------------------------- | -------- |
+| The RL loop                   | State, action, reward, episode, return, discount factor                         | M3       |
+| Policy gradients              | REINFORCE and why it is noisy                                                   | M3       |
+| Baselines and value functions | Reducing variance with a critic                                                 | M3       |
+| Advantage and GAE             | Generalised Advantage Estimation and its lambda                                 | M3       |
+| PPO                           | Clipped objective, epochs, minibatches, entropy bonus, KL monitoring            | M3       |
+| Continuous actions            | Gaussian policy, learned log standard deviation, squashing or clipping          | M3 to M4 |
+| Reward design                 | Shaping, sparse versus dense reward, reward hacking                             | M4       |
+| Observation normalisation     | Running mean and std                                                            | M4       |
+| Hyperparameters               | Learning rate, batch size, gamma, lambda, clip range; how to tune one at a time | M4       |
 
 **Resources:** _Reinforcement Learning: An Introduction_ (Sutton and Barto, free PDF; chapters 3, 6 and 13), OpenAI _Spinning Up in Deep RL_ (very practical), the PPO paper (Schulman et al., 2017), the GAE paper (Schulman et al., 2015), the blog post "The 37 Implementation Details of PPO" (vital for debugging), CleanRL's single-file `ppo.py` as a reference to read.
 
 ### Graphics
 
-| Topic | What to understand | When |
-|---|---|---|
-| 2D drawing with a simple library | Coordinate systems, world-to-screen transform, camera follow | M1 |
-| OpenGL basics | Context, buffers, vertex arrays, shaders, the draw call | M7 |
-| Shaders (GLSL) | Vertex and fragment shaders, uniforms | M7 |
-| Meshes | Generating a track mesh from a spline | M7 |
-| Lighting | Simple directional (Phong or Blinn-Phong) lighting | M7 |
-| Immediate-mode UI | Dear ImGui concepts and integration | M1 or M5 |
+| Topic                            | What to understand                                           | When     |
+| -------------------------------- | ------------------------------------------------------------ | -------- |
+| 2D drawing with a simple library | Coordinate systems, world-to-screen transform, camera follow | M1       |
+| OpenGL basics                    | Context, buffers, vertex arrays, shaders, the draw call      | M7       |
+| Shaders (GLSL)                   | Vertex and fragment shaders, uniforms                        | M7       |
+| Meshes                           | Generating a track mesh from a spline                        | M7       |
+| Lighting                         | Simple directional (Phong or Blinn-Phong) lighting           | M7       |
+| Immediate-mode UI                | Dear ImGui concepts and integration                          | M1 or M5 |
 
 **Resources:** LearnOpenGL.com (the standard), raylib examples, Dear ImGui demo and wiki.
 
@@ -456,11 +456,11 @@ Automated tests prove that the maths and physics are right. Graphs and watching 
 
 ### Three levels of checking
 
-| Level | What | Examples | Runs |
-|---|---|---|---|
-| Unit tests | One function or class, known answer | `Vec2` maths, matrix multiply, spline length, car at rest stays at rest | Every build (`ctest`) |
-| Property tests | A rule that always holds | Speed never negative; same seed gives same result; probabilities sum to 1 | Every build |
-| Learning checks | Does training improve? | CartPole reaches 500; the car laps the oval | By hand or nightly, saved as CSV and plots |
+| Level           | What                                | Examples                                                                  | Runs                                       |
+| --------------- | ----------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------ |
+| Unit tests      | One function or class, known answer | `Vec2` maths, matrix multiply, spline length, car at rest stays at rest   | Every build (`ctest`)                      |
+| Property tests  | A rule that always holds            | Speed never negative; same seed gives same result; probabilities sum to 1 | Every build                                |
+| Learning checks | Does training improve?              | CartPole reaches 500; the car laps the oval                               | By hand or nightly, saved as CSV and plots |
 
 ### Physics tests with known answers
 

@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 
 using Catch::Matchers::WithinAbs;
 using race::sim::CarState;
@@ -29,8 +30,8 @@ TEST_CASE("car at rest with no input stays at rest") {
 
     // Exact comparison is safe here: nothing should ever change these zeros.
     const CarState& car = simulation.state();
-    REQUIRE(car.x == 0.0);
-    REQUIRE(car.y == 0.0);
+    REQUIRE(car.location.x == 0.0);
+    REQUIRE(car.location.y == 0.0);
     REQUIRE(car.heading == 0.0);
     REQUIRE(car.speed == 0.0);
 }
@@ -67,6 +68,22 @@ TEST_CASE("full throttle converges to the top speed") {
     REQUIRE_THAT(simulation.state().speed, WithinAbs(50.0, 1e-3));
 }
 
+TEST_CASE("heading of zero drives straight along the x axis") {
+    // No drag, so the car keeps a constant speed without any throttle.
+    Sim simulation{SimConfig{.drag = 0.0}};
+    simulation.reset(CarState{.speed = 10.0});
+
+    for (int i = 0; i < steps_per_second; ++i) {
+        simulation.step(ControlInput{}, time_step);
+    }
+
+    // 10 m/s for 1 second is 10 metres, all of it along x.
+    const CarState& car = simulation.state();
+    REQUIRE_THAT(car.location.x, WithinAbs(10.0, 1e-9));
+    REQUIRE_THAT(car.location.y, WithinAbs(0.0, 1e-9));
+    REQUIRE(car.heading == 0.0);
+}
+
 TEST_CASE("constant steering drives a circle of the expected radius") {
     // No drag, so the car keeps a constant speed without any throttle.
     const SimConfig config{
@@ -75,20 +92,22 @@ TEST_CASE("constant steering drives a circle of the expected radius") {
         .max_steering_angle = 0.5
     };
     Sim simulation{config};
-    simulation.reset(CarState{.speed = 10.0});
+
+    // Slow enough that the tyres never reach their grip limit.
+    simulation.reset(CarState{.speed = 5.0});
 
     const ControlInput full_steering{.steering = 1.0};
 
-    // One lap takes about 2.9 seconds, so 4 seconds covers the whole circle.
+    // One lap takes about 5.8 seconds, so 7 seconds covers the whole circle.
     // The furthest the car gets from its start is the circle's diameter.
     double diameter = 0.0;
-    for (int i = 0; i < 4 * steps_per_second; ++i) {
+    for (int i = 0; i < 7 * steps_per_second; ++i) {
         simulation.step(full_steering, time_step);
 
         const CarState& car = simulation.state();
         diameter = std::max(
             diameter,
-            race::core::distance(0.0, 0.0, car.x, car.y)
+            race::core::distance(0.0, 0.0, car.location.x, car.location.y)
         );
     }
 
@@ -96,6 +115,36 @@ TEST_CASE("constant steering drives a circle of the expected radius") {
         config.wheelbase / std::tan(config.max_steering_angle);
 
     REQUIRE_THAT(diameter / 2.0, WithinAbs(expected_radius, 0.01));
+}
+
+TEST_CASE("sideways acceleration reaches the grip limit but never exceeds it") {
+    const SimConfig config{.max_lateral_acceleration = 10.0};
+
+    // Steer fully one way, then fully the other.
+    for (const double steering : {1.0, -1.0}) {
+        Sim simulation{config};
+        const ControlInput input{.steering = steering, .throttle = 1.0};
+
+        double largest = 0.0; // m/s^2
+        for (int i = 0; i < 20 * steps_per_second; ++i) {
+            const double old_heading = simulation.state().heading;
+            simulation.step(input, time_step);
+
+            const CarState& car = simulation.state();
+            const double turning_rate = (car.heading - old_heading) / time_step;
+            largest = std::max(largest, std::abs(car.speed * turning_rate));
+        }
+
+        // Too high means the limit is broken. Too low means the car never
+        // cornered hard enough to test it.
+        REQUIRE_THAT(largest, WithinAbs(config.max_lateral_acceleration, 1e-6));
+    }
+}
+
+TEST_CASE("negative grip limit is rejected") {
+    const SimConfig config{.max_lateral_acceleration = -1.0};
+
+    REQUIRE_THROWS_AS(Sim{config}, std::invalid_argument);
 }
 
 TEST_CASE("same inputs give exactly the same result") {
@@ -116,8 +165,8 @@ TEST_CASE("same inputs give exactly the same result") {
     }
 
     // Exact comparison on purpose: "nearly the same" is not deterministic.
-    REQUIRE(first.state().x == second.state().x);
-    REQUIRE(first.state().y == second.state().y);
+    REQUIRE(first.state().location.x == second.state().location.x);
+    REQUIRE(first.state().location.y == second.state().location.y);
     REQUIRE(first.state().heading == second.state().heading);
     REQUIRE(first.state().speed == second.state().speed);
 }
