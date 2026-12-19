@@ -5,9 +5,9 @@
 #include <numbers>
 #include <stdexcept>
 
-namespace racing::simulation {
+namespace race::sim {
 
-Simulation::Simulation(SimulationConfig config)
+Sim::Sim(SimConfig config)
     : config_(config) {
     if (config_.acceleration < 0.0 ||
         config_.braking_deceleration < 0.0 ||
@@ -19,7 +19,7 @@ Simulation::Simulation(SimulationConfig config)
     }
 }
 
-void Simulation::reset(const CarState& initial_state) {
+void Sim::reset(const CarState& initial_state) {
     if (!std::isfinite(initial_state.x) ||
         !std::isfinite(initial_state.y) ||
         !std::isfinite(initial_state.heading) ||
@@ -31,7 +31,7 @@ void Simulation::reset(const CarState& initial_state) {
     state_ = initial_state;
 }
 
-void Simulation::step(
+void Sim::step(
     const ControlInput& input,
     double delta_time
 ) {
@@ -72,7 +72,7 @@ void Simulation::step(
     state_.y += state_.speed * std::sin(state_.heading) * delta_time;
 }
 
-const CarState& Simulation::state() const noexcept {
+const CarState& Sim::state() const noexcept {
     return state_;
 }
 

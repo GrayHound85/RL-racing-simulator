@@ -184,11 +184,11 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** a clean, tested, warning-free build that is easy to extend.
 
-- [ ] Fix the broken `target_link_libraries` and commit
-- [ ] Split `racing_core` and `racing_simulation` into separate libraries
-- [ ] Shared `racing_warnings` INTERFACE target; add `-Wconversion -Wsign-conversion -Wshadow`
-- [ ] Debug builds with AddressSanitizer and UndefinedBehaviorSanitizer
-- [ ] Test framework plus CTest; first physics tests (rest, no negative speed, top speed 50 m/s, circle radius, determinism)
+- [x] Fix the broken `target_link_libraries` and commit
+- [x] Split `racing_core` and `racing_simulation` into separate libraries
+- [x] Shared `racing_warnings` INTERFACE target; add `-Wconversion -Wsign-conversion -Wshadow`
+- [x] Debug builds with AddressSanitizer and UndefinedBehaviorSanitizer
+- [x] Test framework plus CTest; first physics tests (rest, no negative speed, top speed 50 m/s, circle radius, determinism)
 - [ ] `Vec2` value type in core, test-driven; `CarState` uses it; remove `distance()`
 - [ ] Sideways-acceleration limit, with a test
 - [ ] `.clang-format`, `.gitignore`, a short README
@@ -203,11 +203,11 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** a window where you drive the car with the keyboard around an oval.
 
-- A `sim_viewer` app using raylib (simplest) or SDL2
-- A fixed-timestep accumulator loop with interpolation
-- First `Track` type: a spline centreline plus width; an oval and a figure-of-eight
-- Track queries: progress, sideways offset, on-track test, raycasts to the edges
-- Draw the car, track edges and rays; show speed and progress as text
+- [ ] A `sim_viewer` app using raylib (simplest) or SDL2
+- [ ] A fixed-timestep accumulator loop with interpolation
+- [ ] First `Track` type: a spline centreline plus width; an oval and a figure-of-eight
+- [ ] Track queries: progress, sideways offset, on-track test, raycasts to the edges
+- [ ] Draw the car, track edges and rays; show speed and progress as text
 
 **Done when:** you can drive laps, leaving the track is detected, and the rays look right.
 
@@ -219,13 +219,13 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** a small multilayer perceptron (MLP) that learns simple functions, with verified gradients.
 
-- A `Matrix` class (float, row-major, contiguous `std::vector<float>` storage)
-- Matrix multiply, add, transpose, element-wise operations
-- A `Linear` layer, tanh and ReLU activations, mean-squared-error loss
-- Hand-written backpropagation for each layer
-- Optimisers: SGD, then Adam
-- **Gradient check** with finite differences for every layer
-- Train it on XOR, then on fitting sin(x)
+- [ ] A `Matrix` class (float, row-major, contiguous `std::vector<float>` storage)
+- [ ] Matrix multiply, add, transpose, element-wise operations
+- [ ] A `Linear` layer, tanh and ReLU activations, mean-squared-error loss
+- [ ] Hand-written backpropagation for each layer
+- [ ] Optimisers: SGD, then Adam
+- [ ] **Gradient check** with finite differences for every layer
+- [ ] Train it on XOR, then on fitting sin(x)
 
 **Done when:** gradient checks agree within about 1e-4 relative error, XOR is solved, and the sine fit looks right when plotted.
 
@@ -237,13 +237,13 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** a PPO you wrote solves CartPole.
 
-- The `Environment` interface (see Architecture)
-- Write CartPole yourself, from the classic equations
-- Policy distributions: categorical (discrete actions), diagonal Gaussian (continuous); log-probability and entropy, with gradients
-- **Climb the ladder:** REINFORCE, then REINFORCE with a baseline, then actor-critic with GAE, then PPO with the clipped objective
-- Rollout buffer, advantage normalisation, minibatches, several epochs per batch
-- Log mean episode return, policy loss, value loss, entropy, KL divergence and clip fraction to CSV, then plot them
-- A continuous-control test env (e.g. push a point mass to a target)
+- [ ] The `Environment` interface (see Architecture)
+- [ ] Write CartPole yourself, from the classic equations
+- [ ] Policy distributions: categorical (discrete actions), diagonal Gaussian (continuous); log-probability and entropy, with gradients
+- [ ] **Climb the ladder:** REINFORCE, then REINFORCE with a baseline, then actor-critic with GAE, then PPO with the clipped objective
+- [ ] Rollout buffer, advantage normalisation, minibatches, several epochs per batch
+- [ ] Log mean episode return, policy loss, value loss, entropy, KL divergence and clip fraction to CSV, then plot them
+- [ ] A continuous-control test env (e.g. push a point mass to a target)
 
 **Done when:** CartPole reaches the 500-step maximum reliably across 3 or more seeds, and the point-mass task is solved.
 
@@ -255,10 +255,10 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** PPO learns to lap the oval.
 
-- A `CarEnv` in `racing_envs`: observations, actions and reward as in Key design decisions
-- Train headless, then load the trained weights into the M1 viewer to watch
-- Tune: reward scale, observation scaling, network size (e.g. 2 hidden layers of 64), learning rate
-- Then the figure-of-eight, and a track it has never seen
+- [ ] A `CarEnv` in `racing_envs`: observations, actions and reward as in Key design decisions
+- [ ] Train headless, then load the trained weights into the M1 viewer to watch
+- [ ] Tune: reward scale, observation scaling, network size (e.g. 2 hidden layers of 64), learning rate
+- [ ] Then the figure-of-eight, and a track it has never seen
 
 **Done when:** the AI completes laps of the oval without leaving the track, and you can watch it.
 
@@ -268,11 +268,11 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** training that is fast, repeatable and doesn't lose work.
 
-- A `trainer` command-line app: config file in, checkpoints and logs out
-- Run N environments in one process (vectorised envs), first one after another, then on threads
-- Checkpoints: weights, optimiser state, random generator state, step count, config, format version
-- Resume from a checkpoint and get the same results as an uninterrupted run
-- Training in a background thread inside the viewer, with a live reward graph (ImGui)
+- [ ] A `trainer` command-line app: config file in, checkpoints and logs out
+- [ ] Run N environments in one process (vectorised envs), first one after another, then on threads
+- [ ] Checkpoints: weights, optimiser state, random generator state, step count, config, format version
+- [ ] Resume from a checkpoint and get the same results as an uninterrupted run
+- [ ] Training in a background thread inside the viewer, with a live reward graph (ImGui)
 
 **Done when:** a training run can be stopped and resumed, 8 environments run in parallel, and the viewer shows live progress.
 
@@ -284,11 +284,11 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** driving that feels like a car, on tracks you design.
 
-- Dynamic bicycle model: mass, yaw inertia, tyre slip angles, a simple tyre force curve
-- Weight transfer (optional), quadratic aero drag, rolling resistance
-- Car-to-wall collision response
-- A 2D track editor: place and drag spline points, set width, save and load JSON
-- Retrain the AI on the new physics
+- [ ] Dynamic bicycle model: mass, yaw inertia, tyre slip angles, a simple tyre force curve
+- [ ] Weight transfer (optional), quadratic aero drag, rolling resistance
+- [ ] Car-to-wall collision response
+- [ ] A 2D track editor: place and drag spline points, set width, save and load JSON
+- [ ] Retrain the AI on the new physics
 
 **Done when:** the car can slide and spin, you can build and save a track, and the AI can learn to drive it.
 
@@ -298,10 +298,10 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** the same simulation, drawn in 3D.
 
-- GLFW window, glad, OpenGL 3.3 core profile
-- RAII wrappers for shaders, buffers, vertex arrays and textures
-- Generate a track mesh from the spline; a simple car model (boxes are fine)
-- Chase camera, basic lighting, a ground plane
+- [ ] GLFW window, glad, OpenGL 3.3 core profile
+- [ ] RAII wrappers for shaders, buffers, vertex arrays and textures
+- [ ] Generate a track mesh from the spline; a simple car model (boxes are fine)
+- [ ] Chase camera, basic lighting, a ground plane
 
 **Done when:** you can watch an AI lap in 3D from a chase camera, with physics untouched.
 
@@ -311,11 +311,11 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** something a friend could use.
 
-- Menus: pick a track, pick a model, race, train
-- Model browser (saved checkpoints with metadata)
-- Training dashboard
-- Player against AI: several cars, lap timing, positions
-- Car-to-car collisions
+- [ ] Menus: pick a track, pick a model, race, train
+- [ ] Model browser (saved checkpoints with metadata)
+- [ ] Training dashboard
+- [ ] Player against AI: several cars, lap timing, positions
+- [ ] Car-to-car collisions
 
 **Done when:** you can make a track, train an AI on it, and race it, all inside the app.
 
@@ -323,10 +323,10 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 
 **Goal:** faster training, guided by measurement.
 
-- Profile with perf, or Tracy, or a sampling profiler
-- Typical wins: matrix multiply loop order and blocking, fewer allocations, structure-of-arrays for many cars, threading the rollouts
-- SIMD (compiler auto-vectorisation first, then intrinsics if needed)
-- GPU compute (OpenGL compute shaders or CUDA) only if profiling says the network is the bottleneck
+- [ ] Profile with perf, or Tracy, or a sampling profiler
+- [ ] Typical wins: matrix multiply loop order and blocking, fewer allocations, structure-of-arrays for many cars, threading the rollouts
+- [ ] SIMD (compiler auto-vectorisation first, then intrinsics if needed)
+- [ ] GPU compute (OpenGL compute shaders or CUDA) only if profiling says the network is the bottleneck
 
 **Done when:** steps per second are measured before and after every change, and at least doubled overall.
 

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace racing::simulation {
+namespace race::sim {
 
 struct CarState {
     double x = 0.0;

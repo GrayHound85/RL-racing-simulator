@@ -2,7 +2,7 @@
 
 #include "sim/car_state.hpp"
 
-namespace racing::simulation {
+namespace race::sim {
 
 struct ControlInput {
     double steering = 0.0;
@@ -10,7 +10,7 @@ struct ControlInput {
     double brake = 0.0;
 };
 
-struct SimulationConfig {
+struct SimConfig {
     double acceleration = 5.0;
     double braking_deceleration = 10.0;
     double drag = 0.1;
@@ -18,9 +18,9 @@ struct SimulationConfig {
     double max_steering_angle = 0.5;
 };
 
-class Simulation {
+class Sim {
 public:
-    explicit Simulation(SimulationConfig config = {});
+    explicit Sim(SimConfig config = {});
 
     void reset(const CarState& initial_state = {});
     void step(const ControlInput& input, double delta_time);
@@ -28,7 +28,7 @@ public:
     [[nodiscard]] const CarState& state() const noexcept;
 
 private:
-    SimulationConfig config_;
+    SimConfig config_;
     CarState state_;
 };
 

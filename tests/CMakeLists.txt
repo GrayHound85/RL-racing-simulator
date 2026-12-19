@@ -1,5 +1,6 @@
 add_executable(race_tests
     core/math_tests.cpp
+    sim/simulation_tests.cpp
 )
 
 target_link_libraries(race_tests

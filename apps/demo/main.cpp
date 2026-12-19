@@ -4,12 +4,12 @@
 #include <iomanip>
 
 int main() {
-    racing::simulation::Simulation simulation;
+    race::sim::Sim simulation;
 
     constexpr double time_step = 1.0 / 120.0;
     constexpr int number_of_steps = 1200;
 
-    const racing::simulation::ControlInput input{
+    const race::sim::ControlInput input{
         .steering = 0.2,
         .throttle = 1.0,
         .brake = 0.0
