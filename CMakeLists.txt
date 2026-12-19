@@ -9,6 +9,19 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Dependencies
+#-------------------------------------------
+# Catch2
+Include(FetchContent)
+
+FetchContent_Declare(
+  Catch2
+  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+  GIT_TAG        v3.8.1 # or a later release
+)
+
+FetchContent_MakeAvailable(Catch2)
+
 # Libraries
 #-------------------------------------------
 add_library(race_warnings INTERFACE)
@@ -41,3 +54,8 @@ add_subdirectory(src/sim)
 # Executables
 #-------------------------------------------
 add_subdirectory(apps/demo)
+
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
