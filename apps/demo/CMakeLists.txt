@@ -11,4 +11,5 @@ target_link_libraries(race_demo
         race_sanitizers
         race_core
         race_sim
+        rlimgui
 )

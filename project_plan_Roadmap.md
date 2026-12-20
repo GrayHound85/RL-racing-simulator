@@ -191,7 +191,7 @@ There are ten milestones. M4, the first lap driven by your own AI, is the one th
 - [x] Test framework plus CTest; first physics tests (rest, no negative speed, top speed 50 m/s, circle radius, determinism)
 - [x] `Vec2` value type in core, test-driven; `CarState` uses it; remove `distance()`
 - [x] Sideways-acceleration limit, with a test
-- [ ] `.clang-format`, `.gitignore`, a short README
+- [x] `.clang-format`, `.gitignore`, a short README
 
 **Done when:** `cmake --build` and `ctest` pass with zero warnings in Debug (with sanitizers) and Release.
 

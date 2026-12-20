@@ -2,27 +2,21 @@ cmake_minimum_required(VERSION 3.23)
 
 project(RaceRL
     VERSION 0.1.0
-    LANGUAGES CXX
+    LANGUAGES C CXX
 )
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Dependencies
+# Options
 #-------------------------------------------
-# Catch2
-Include(FetchContent)
+include(CTest)
 
-FetchContent_Declare(
-  Catch2
-  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-  GIT_TAG        v3.8.1 # or a later release
-)
+option(RACE_BUILD_DEMO "Build the raylib demo app" ON)
+option(RACE_BUILD_GAME "Build the OpenGL game app (needs glad files, see cmake/Dependencies.cmake)" OFF)
 
-FetchContent_MakeAvailable(Catch2)
-
-# Libraries
+# Build settings
 #-------------------------------------------
 add_library(race_warnings INTERFACE)
 
@@ -48,14 +42,30 @@ target_link_options(race_sanitizers
         "$<$<CONFIG:Debug>:-fsanitize=address,undefined;-fno-sanitize-recover=undefined>"
 )
 
+# External dependencies
+#-------------------------------------------
+include(cmake/Dependencies.cmake)
+# Catch2, Raylib, IamGUI
+
+# Libraries
+#-------------------------------------------
 add_subdirectory(src/core)
 add_subdirectory(src/sim)
 
 # Executables
 #-------------------------------------------
-add_subdirectory(apps/demo)
+if(RACE_BUILD_DEMO)
+    add_subdirectory(apps/demo)
+endif()
 
+# if(RACE_BUILD_GAME)
+#     add_subdirectory(apps/game)
+# endif()
+
+# add_subdirectory(apps/trainer)
+
+# Tests
+#-------------------------------------------
 if(BUILD_TESTING)
-    enable_testing()
     add_subdirectory(tests)
 endif()
