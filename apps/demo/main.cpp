@@ -4,6 +4,7 @@
 #include "rlImGui.h"
 
 #include <iostream>
+#include <vector>
 #include <iomanip>
 
 Vector2 world_to_screen(const race::core::vec2 &world)
@@ -12,6 +13,19 @@ Vector2 world_to_screen(const race::core::vec2 &world)
     return {
         static_cast<float>(GetScreenWidth() / 2.0 + world.x * pixels_per_metre),
         static_cast<float>(GetScreenHeight() / 2.0 - world.y * pixels_per_metre)};
+}
+
+std::vector<Vector2> points_to_loop(const std::vector<Vector2> points)
+{
+    std::vector<Vector2> loop;
+    loop.reserve(points.size() + 3);
+
+    loop.push_back(points.back());
+    loop.insert(loop.end(), points.begin(), points.end());
+    loop.push_back(points[0]);
+    loop.push_back(points[1]);
+
+    return loop;
 }
 
 int main()
@@ -47,7 +61,8 @@ int main()
     InitWindow(800, 450, "Test");
     SetTargetFPS(60);
 
-    rlImGuiSetup(true);
+    rlImGuiSetup(true); // Set false for light theme
+    ImGui::GetIO().IniFilename = nullptr;
 
     // Settings
     float carWidth = 80.0f;
@@ -55,6 +70,16 @@ int main()
     float carSteering = 5.0f;
     float carThrottle = 4000.0f;
     float carBrake = 5000.0f;
+
+    const std::vector<Vector2> points = {
+        {150.0f, 225.0f},
+        {250.0f, 100.0f},
+        {550.0f, 100.0f},
+        {650.0f, 225.0f},
+        {550.0f, 350.0f},
+        {250.0f, 350.0f},
+    };
+    const std::vector<Vector2> track_points = points_to_loop(points);
 
     int screenWidth = GetScreenWidth();
     int screenHeight = GetScreenHeight();
@@ -102,6 +127,7 @@ int main()
         // Draw
         BeginDrawing();
         ClearBackground(GRAY);
+        DrawSplineCatmullRom(track_points.data(), static_cast<int>(track_points.size()), 120.0f, DARKGRAY);
         DrawRectanglePro(carObject, carOrigin, carRotation, BLACK);
 
         rlImGuiBegin();
